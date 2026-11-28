@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",
-    "firebase": "^12.12.1",
+    "firebase": "^13.4.0",
     "framer-motion": "^12.38.0",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.80.0",
