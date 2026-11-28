@@ -4,6 +4,6 @@
 
 ## Checklist
 
-- [ ] `npm run lint` and `npm run build` passes
+- [ ] `npm run lint`, `npm test` and `npm run build` pass
 - [ ] UI changes were checked in the browser
 - [ ] Documentation updated if behaviour changed
