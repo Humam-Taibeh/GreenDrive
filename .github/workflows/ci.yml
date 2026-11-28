@@ -24,4 +24,6 @@ jobs:
       - run: npm run lint
       - name: Type check
         run: npx tsc -b
+      - name: Unit tests
+        run: npm test
       - run: npm run build

@@ -130,10 +130,13 @@ The original Cloud Run setup (`Dockerfile`, `nginx.conf`, `cloudbuild.yaml`) is 
 ```bash
 npm run lint
 npx tsc -b        # type check
+npm test          # unit tests, offline
 npm run build
 ```
 
-Continuous integration runs these on every pull request. There are no automated unit tests yet.
+Continuous integration runs these on every pull request. The unit tests cover the calculations (fuel, CO₂, cost,
+traffic windows, departure timing), elevation sampling, place search parsing and the copilot's intent detection.
+The pages and components have no automated tests yet.
 
 ## Limitations
 
