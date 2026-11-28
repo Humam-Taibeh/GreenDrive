@@ -4,39 +4,48 @@
 
 # GreenDrive
 
+**A route comparison tool that factors in Amman's hills, not just distance.**
+
 [![Back to profile](https://img.shields.io/badge/%E2%86%90%20Profile-24292f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Humam-Taibeh)
 [![Live demo](https://img.shields.io/badge/Live%20demo-2ea44f?style=for-the-badge)](https://greendrive-5574e.web.app)
-[![Quick start](https://img.shields.io/badge/Quick%20start-0969da?style=for-the-badge)](#run-locally)
+[![Quick start](https://img.shields.io/badge/Quick%20start-0969da?style=for-the-badge)](#getting-started)
 [![Report a bug](https://img.shields.io/badge/Report%20a%20bug-b35900?style=for-the-badge)](https://github.com/Humam-Taibeh/GreenDrive/issues/new/choose)
+
+[![CI](https://github.com/Humam-Taibeh/GreenDrive/actions/workflows/ci.yml/badge.svg)](https://github.com/Humam-Taibeh/GreenDrive/actions/workflows/ci.yml)
+![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-FFCA28?logo=firebase&logoColor=black)
+![OpenStreetMap](https://img.shields.io/badge/OpenStreetMap-7EBC6F?logo=openstreetmap&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 </div>
 
-> **A route-comparison tool that factors in Amman's hills — not just distance.**
 > Built for the Google Antigravity Hackathon, AI for Intelligent Transportation track.
+
+## Screenshots
+
+<table>
+<tr>
+<td align="center" valign="top" width="50%"><img src="docs/screenshots/02-map-routes.jpg" alt="Two real routes compared by time, fuel, cost and CO₂" width="100%"><br><sub>Two real routes compared by time, fuel, cost and CO₂</sub></td>
+<td align="center" valign="top" width="50%"><img src="docs/screenshots/03-map-ai-briefing-light.jpg" alt="Light mode with the Eco-Copilot briefing" width="100%"><br><sub>Light mode with the Eco-Copilot briefing</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%"><img src="docs/screenshots/01-landing.jpg" alt="Landing page" width="100%"><br><sub>Landing page</sub></td>
+<td align="center" valign="top" width="50%"><img src="docs/screenshots/04-impact-calculator.jpg" alt="Yearly impact calculator" width="100%"><br><sub>Yearly impact calculator</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%"><img src="docs/screenshots/05-sign-in.jpg" alt="Sign in, or continue as a guest" width="100%"><br><sub>Sign in, or continue as a guest</sub></td>
+<td align="center" valign="top" width="50%"><img src="docs/screenshots/06-map-mobile-arabic.jpg" alt="Mobile layout, Arabic" width="100%"><br><sub>Mobile layout, Arabic</sub></td>
+</tr>
+</table>
+
+## Overview
 
 GreenDrive compares real driving routes by **time, fuel, cost (JOD) and CO₂**. Instead of ranking routes by distance alone, it measures the **actual climb** along each route from elevation data, turns it into extra energy with the gravitational-work formula (`mgh`), and prices the result with Jordanian fuel and EV tariffs.
 
 It works **without any account and without any paid API key**: open the map as a guest, pick two points, and compare.
 
-<img src="docs/screenshots/02-map-routes.jpg" width="100%" alt="GreenDrive route planner: two real routes compared by time, fuel, cost and CO₂ on a dark map" />
-
----
-
-## Screenshots
-
-| | |
-|---|---|
-| <img src="docs/screenshots/01-landing.jpg" alt="Landing page" /> **Landing page** | <img src="docs/screenshots/04-impact-calculator.jpg" alt="Impact calculator" /> **Impact calculator** — live yearly cost / CO₂ from your own inputs |
-| <img src="docs/screenshots/03-map-ai-briefing-light.jpg" alt="Light mode map with eco-copilot briefing" /> **Light mode + Eco-Copilot** briefing for the selected route | <img src="docs/screenshots/05-sign-in.jpg" alt="Sign-in page" /> **Sign in** — or continue as a guest |
-
-<p align="center">
-  <img src="docs/screenshots/06-map-mobile-arabic.jpg" width="320" alt="Mobile, Arabic (RTL) route planner" />
-  <br /><sub>Mobile layout, Arabic (RTL)</sub>
-</p>
-
----
-
-## The Problem
+### The problem
 
 Amman's steep hills mean distance-based navigation often misses the real cost of a trip: a shorter route with a big climb can burn more fuel than a slightly longer, flatter one.
 
@@ -48,8 +57,6 @@ For every trip GreenDrive requests up to three real alternatives and labels them
 
 Every route card shows time, distance, fuel (or kWh), cost in JOD, CO₂, and the measured climb. Switching vehicle type (petrol, diesel, hybrid, electric) recalculates instantly.
 
----
-
 ## Features
 
 * **Real routes, free** — OSRM routing on OpenStreetMap data, with place search and draggable A/B pins.
@@ -59,9 +66,7 @@ Every route card shows time, distance, fuel (or kWh), cost in JOD, CO₂, and th
 * **Guest-first** — an account (Firebase: Google or email) is optional and only saves your vehicle, preferences and favourite places.
 * **English & Arabic (RTL)**, dark & light themes, responsive down to phones.
 
----
-
-## How It's Built
+## Tech stack
 
 ### Frontend
 * **React 19 + TypeScript + Vite**, **Tailwind CSS v4**
@@ -85,18 +90,7 @@ Every route card shows time, distance, fuel (or kWh), cost in JOD, CO₂, and th
 * Base consumption per vehicle type + climb energy `W = m·g·h` (÷ engine / motor efficiency).
 * Fuel prices: Jordan Fuel Pricing Committee, November 2026 decision (90: 1.080, 95: 1.375, diesel: 0.900 JOD/L). EV tariff: EMRC time-of-use. CO₂ factors: IPCC / DEFRA 2023, NEPCO grid intensity.
 
----
-
-## Limitations (read this)
-
-* **No live traffic.** The free router has none, so durations are free-flow estimates and the app never claims traffic savings.
-* **Estimates, not measurements.** Consumption comes from a physics model with typical vehicle figures, not from your car's real data. Elevation is sampled roughly every 400 m from a ~90 m DEM, so very short rolling hills can be under-counted. If elevation can't be fetched, the card says so and assumes flat terrain.
-* **Public demo servers** (OSRM, Photon, Nominatim, Esri tiles) are fair-use. For heavy production traffic, self-host them or use a commercial provider.
-* The AI briefing is only as good as the numbers it is given; check them in the route cards.
-
----
-
-## Run Locally
+## Getting started
 
 ```bash
 git clone https://github.com/Humam-Taibeh/GreenDrive.git
@@ -131,15 +125,24 @@ npx firebase deploy --only hosting --project greendrive-5574e
 
 The original Cloud Run setup (`Dockerfile`, `nginx.conf`, `cloudbuild.yaml`) is still in the repo but is not the live deployment.
 
----
+## Testing
 
-## How it was built
+```bash
+npm run lint
+npx tsc -b        # type check
+npm run build
+```
 
-Full transparency on process: this was built by directing AI coding tools — **Claude, Gemini, and Google's Antigravity** — to architect and implement the project within the hackathon timeframe, rather than writing every line manually. That's genuinely how I build: I focus on the idea, the architecture, and the product decisions, and use AI tools (with a lot of prompt iteration) to turn that into working, deployed software. I'm a 3rd-year AI student still building up my core programming fundamentals alongside this — GreenDrive was as much practice in system design and prompt engineering as it was a hackathon submission.
+Continuous integration runs these on every pull request. There are no automated unit tests yet.
 
----
+## Limitations
 
-## For judges and reviewers
+* **No live traffic.** The free router has none, so durations are free-flow estimates and the app never claims traffic savings.
+* **Estimates, not measurements.** Consumption comes from a physics model with typical vehicle figures, not from your car's real data. Elevation is sampled roughly every 400 m from a ~90 m DEM, so very short rolling hills can be under-counted. If elevation can't be fetched, the card says so and assumes flat terrain.
+* **Public demo servers** (OSRM, Photon, Nominatim, Esri tiles) are fair-use. For heavy production traffic, self-host them or use a commercial provider.
+* The AI briefing is only as good as the numbers it is given; check them in the route cards.
+
+## For reviewers
 
 1. Open the [live demo](https://greendrive-5574e.web.app) and scroll the landing page (try the **Impact calculator**).
 2. Click **Start Mapping** — no sign-in needed.
@@ -147,15 +150,15 @@ Full transparency on process: this was built by directing AI coding tools — **
 4. Compare the route cards, switch the vehicle type, and click a route to highlight it.
 5. Click **Ask AI** for the route briefing. Toggle **Arabic / dark / light** from the settings (gear icon).
 
----
-
-## The Team
+## Team
 
 * **[Humam Taibeh](https://github.com/Humam-Taibeh)** — AI-directed development & architecture
 * **[Heba Taibeh](https://github.com/HebaZakwan)** — Product Strategy & UX Design
 * **[Natalia Alhijawi](https://github.com/silvercreeks14)** — Security & QA
 
----
+## How it was built
+
+Full transparency on process: this was built by directing AI coding tools — **including Gemini and Google's Antigravity** — to architect and implement the project within the hackathon timeframe, rather than writing every line manually. That's genuinely how I build: I focus on the idea, the architecture, and the product decisions, and use AI tools (with a lot of prompt iteration) to turn that into working, deployed software. I'm a 3rd-year AI student still building up my core programming fundamentals alongside this — GreenDrive was as much practice in system design and prompt engineering as it was a hackathon submission.
 
 ## License and legal
 
@@ -168,6 +171,7 @@ Code: [MIT](LICENSE).
 | [Security](SECURITY.md) | How to report a vulnerability privately |
 | [Contributing](CONTRIBUTING.md) | How to propose a change |
 | [Code Of Conduct](CODE_OF_CONDUCT.md) | Expected behaviour |
+| [Changelog](CHANGELOG.md) | What changed |
 
 ---
 
