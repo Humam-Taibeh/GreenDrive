@@ -1,8 +1,15 @@
-[🏛️ Back to Main Profile](https://github.com/Humam-Taibeh)
+<a name="top"></a>
 
-# 🌿 GreenDrive
+<div align="center">
 
-### 🔗 [Live demo → greendrive-5574e.web.app](https://greendrive-5574e.web.app)
+# GreenDrive
+
+[![Back to profile](https://img.shields.io/badge/%E2%86%90%20Profile-24292f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Humam-Taibeh)
+[![Live demo](https://img.shields.io/badge/Live%20demo-2ea44f?style=for-the-badge)](https://greendrive-5574e.web.app)
+[![Quick start](https://img.shields.io/badge/Quick%20start-0969da?style=for-the-badge)](#run-locally)
+[![Report a bug](https://img.shields.io/badge/Report%20a%20bug-b35900?style=for-the-badge)](https://github.com/Humam-Taibeh/GreenDrive/issues/new/choose)
+
+</div>
 
 > **A route-comparison tool that factors in Amman's hills — not just distance.**
 > Built for the Google Antigravity Hackathon, AI for Intelligent Transportation track.
@@ -15,7 +22,7 @@ It works **without any account and without any paid API key**: open the map as a
 
 ---
 
-## 📸 Screenshots
+## Screenshots
 
 | | |
 |---|---|
@@ -29,7 +36,7 @@ It works **without any account and without any paid API key**: open the map as a
 
 ---
 
-## 📽️ The Problem
+## The Problem
 
 Amman's steep hills mean distance-based navigation often misses the real cost of a trip: a shorter route with a big climb can burn more fuel than a slightly longer, flatter one.
 
@@ -43,7 +50,7 @@ Every route card shows time, distance, fuel (or kWh), cost in JOD, CO₂, and th
 
 ---
 
-## ✨ Features
+## Features
 
 * **Real routes, free** — OSRM routing on OpenStreetMap data, with place search and draggable A/B pins.
 * **Terrain-aware fuel model** — climb measured along each route (Open-Meteo elevation), converted with `mgh`, priced in JOD with Jordanian 2026 tariffs.
@@ -54,7 +61,7 @@ Every route card shows time, distance, fuel (or kWh), cost in JOD, CO₂, and th
 
 ---
 
-## 🛠️ How It's Built
+## How It's Built
 
 ### Frontend
 * **React 19 + TypeScript + Vite**, **Tailwind CSS v4**
@@ -80,7 +87,7 @@ Every route card shows time, distance, fuel (or kWh), cost in JOD, CO₂, and th
 
 ---
 
-## ⚠️ Limitations (read this)
+## Limitations (read this)
 
 * **No live traffic.** The free router has none, so durations are free-flow estimates and the app never claims traffic savings.
 * **Estimates, not measurements.** Consumption comes from a physics model with typical vehicle figures, not from your car's real data. Elevation is sampled roughly every 400 m from a ~90 m DEM, so very short rolling hills can be under-counted. If elevation can't be fetched, the card says so and assumes flat terrain.
@@ -89,7 +96,7 @@ Every route card shows time, distance, fuel (or kWh), cost in JOD, CO₂, and th
 
 ---
 
-## 🚀 Run Locally
+## Run Locally
 
 ```bash
 git clone https://github.com/Humam-Taibeh/GreenDrive.git
@@ -126,13 +133,13 @@ The original Cloud Run setup (`Dockerfile`, `nginx.conf`, `cloudbuild.yaml`) is 
 
 ---
 
-## 🤖 How We Actually Built This
+## How it was built
 
 Full transparency on process: this was built by directing AI coding tools — **Claude, Gemini, and Google's Antigravity** — to architect and implement the project within the hackathon timeframe, rather than writing every line manually. That's genuinely how I build: I focus on the idea, the architecture, and the product decisions, and use AI tools (with a lot of prompt iteration) to turn that into working, deployed software. I'm a 3rd-year AI student still building up my core programming fundamentals alongside this — GreenDrive was as much practice in system design and prompt engineering as it was a hackathon submission.
 
 ---
 
-## 🏁 For Judges / Reviewers
+## For judges and reviewers
 
 1. Open the [live demo](https://greendrive-5574e.web.app) and scroll the landing page (try the **Impact calculator**).
 2. Click **Start Mapping** — no sign-in needed.
@@ -142,7 +149,7 @@ Full transparency on process: this was built by directing AI coding tools — **
 
 ---
 
-## 👥 The Team
+## The Team
 
 * **[Humam Taibeh](https://github.com/Humam-Taibeh)** — AI-directed development & architecture
 * **[Heba Taibeh](https://github.com/HebaZakwan)** — Product Strategy & UX Design
@@ -150,8 +157,23 @@ Full transparency on process: this was built by directing AI coding tools — **
 
 ---
 
-## 📄 License
+## License and legal
 
-MIT — see [LICENSE](LICENSE).
+Code: [MIT](LICENSE).
 
-[🏛️ Back to Main Profile](https://github.com/Humam-Taibeh)
+| Document | What it covers |
+|---|---|
+| [License](LICENSE) | What you may do with the code |
+| [Disclaimer](DISCLAIMER.md) | Limits, risks and your responsibility |
+| [Security](SECURITY.md) | How to report a vulnerability privately |
+| [Contributing](CONTRIBUTING.md) | How to propose a change |
+| [Code Of Conduct](CODE_OF_CONDUCT.md) | Expected behaviour |
+
+---
+
+<div align="center">
+
+[![Back to top](https://img.shields.io/badge/%E2%86%91%20Back%20to%20top-57606a?style=for-the-badge)](#top)
+[![Back to profile](https://img.shields.io/badge/%E2%86%90%20Profile-24292f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Humam-Taibeh)
+
+</div>
