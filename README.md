@@ -2,6 +2,8 @@
 
 <div align="center">
 
+<img src="docs/images/logo.svg" width="96" alt="GreenDrive logo">
+
 # GreenDrive
 
 **A route comparison tool that factors in Amman's hills, not just distance.**
